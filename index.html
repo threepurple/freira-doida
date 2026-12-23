@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Uma surpresa cartunesca depois de 10 segundos.">
+  <meta name="description" content="Um jumpscare de terror com aviso, contagem de 10 segundos e som limitado.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="A Freira Doida">
-  <meta property="og:description" content="Aguenta 10 segundos...">
-  <title>A Freira Doida 👀</title>
+  <meta property="og:description" content="Jumpscare de terror: comece por sua conta e risco — abaixe o volume.">
+  <title>A Freira — Jumpscare</title>
   <style>
     :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
     * { box-sizing: border-box; }
@@ -18,21 +18,31 @@
     h1 { font-size: clamp(1.8rem, 8vw, 4rem); margin: 0 0 12px; letter-spacing: .02em; }
     .hint { color: #aaa; font-size: clamp(1rem, 4vw, 1.2rem); min-height: 1.7em; }
     #count { color: #ff3b81; font-size: clamp(5rem, 28vw, 11rem); font-weight: 950; line-height: 1; text-shadow: 0 0 30px #ff267780; font-variant-numeric: tabular-nums; }
+    #intro { max-width: 540px; margin: auto; }
+    #intro p { color: #d0c7cc; line-height: 1.5; font-size: 1.05rem; }
+    #intro strong { color: #ff4c65; }
+    #waiting { display: none; }
     #reveal { display: none; }
-    #reveal.show { display: block; animation: pop .75s cubic-bezier(.2,1.5,.4,1) both; }
-    .nun { width: min(72vw, 390px); margin: 0 auto; filter: drop-shadow(0 14px 35px #b400ff55); animation: wobble 1.4s ease-in-out infinite alternate; }
-    .caption { margin: 10px 0 0; color: #ffdc68; font-size: clamp(1.4rem, 6vw, 2.6rem); font-weight: 900; transform: rotate(-2deg); }
+    .nun { width: min(72vw, 390px); margin: 0 auto; filter: grayscale(.65) contrast(1.25) drop-shadow(0 0 35px #c90025); animation: horrorWobble .22s ease-in-out infinite alternate; }
+    #reveal { background: radial-gradient(ellipse at center, #28030b 0, #050000 72%); }
+    #reveal.show { animation: scare .22s ease-out both; }
+    .caption { margin: 10px 0 0; color: #ff364b; font-size: clamp(1.4rem, 6vw, 2.6rem); font-weight: 900; text-shadow: 0 0 20px #f00; }
     button { margin-top: 28px; border: 2px solid #ff3b81; color: white; background: #1a0711; padding: 12px 22px; min-height: 48px; border-radius: 999px; font-size: 1rem; font-weight: 750; cursor: pointer; }
     button:hover { background: #45112d; }
     button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-    @keyframes pop { from { opacity: 0; transform: scale(.05) rotate(-16deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-    @keyframes wobble { from { transform: rotate(-5deg) translateY(3px); } to { transform: rotate(5deg) translateY(-5px); } }
+    @keyframes horrorWobble { from { transform: rotate(-2deg) scale(.99); } to { transform: rotate(2deg) scale(1.02); } }
+    @keyframes scare { from { opacity: 0; transform: scale(.45); } to { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
   <main>
     <section class="stage" aria-live="polite">
+      <div id="intro">
+        <h1>⚠️ JUMPSCARE</h1>
+        <p><strong>Aviso:</strong> susto repentino e som. Abaixe o volume antes de começar; evite usar fones no volume alto. A surpresa só começa quando você tocar no botão.</p>
+        <button id="start" type="button">Começar susto</button>
+      </div>
       <div id="waiting">
         <h1>Não pisca…</h1>
         <p class="hint">A surpresa chega em</p>
@@ -72,21 +82,52 @@
           <path d="M31 212 l-8 -13 M38 204 l-1 -15 M47 209 l5 -13 M274 212 l8 -13 M282 204 l1 -15 M290 209 l-5 -13" stroke="#ffd3b0" stroke-width="6" stroke-linecap="round"/>
           <path d="M51 116 l-15 -7 M269 116 l15 -7 M57 95 l-11 -12 M263 95 l11 -12" stroke="#ffdc68" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <p class="caption">ALELUIA, DOIDERA! 🤪</p>
-        <button id="again" type="button">Ver de novo</button>
+        <p class="caption">ELA ESTAVA ESPERANDO.</p>
+        <button id="again" type="button">Levei outro susto</button>
       </div>
     </section>
   </main>
   <script>
     (() => {
       const count = document.getElementById('count');
+      const intro = document.getElementById('intro');
       const waiting = document.getElementById('waiting');
       const reveal = document.getElementById('reveal');
+      const startButton = document.getElementById('start');
       const again = document.getElementById('again');
       let timer;
+      let audioContext;
+
+      function playCreepySting() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioContext = audioContext || new Ctx();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const now = audioContext.currentTime;
+          const master = audioContext.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.12, now + 0.06); // hard cap on generated signal
+          master.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+          master.connect(audioContext.destination);
+          [196, 247, 392].forEach((base, i) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = i === 2 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(base * 1.8, now);
+            osc.frequency.exponentialRampToValueAtTime(base * (i === 2 ? 2.4 : 0.72), now + 0.82);
+            gain.gain.value = i === 2 ? 0.17 : 0.24;
+            osc.connect(gain); gain.connect(master);
+            osc.start(now); osc.stop(now + 1.08);
+          });
+        } catch (_) { /* audio is optional; visual jumpscare still works */ }
+      }
+
       function start() {
         clearInterval(timer);
         let seconds = 10;
+        intro.style.display = 'none';
+        waiting.style.display = 'block';
         waiting.hidden = false;
         reveal.classList.remove('show');
         reveal.style.display = 'none';
@@ -98,14 +139,16 @@
           count.setAttribute('aria-label', `${Math.max(seconds, 0)} segundos`);
           if (seconds <= 0) {
             clearInterval(timer);
+            waiting.style.display = 'none';
             waiting.hidden = true;
             reveal.style.display = 'block';
             requestAnimationFrame(() => reveal.classList.add('show'));
+            playCreepySting();
           }
         }, 1000);
       }
+      startButton.addEventListener('click', start);
       again.addEventListener('click', start);
-      start();
     })();
   </script>
 </body>
