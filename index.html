@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Uma surpresa cartunesca depois de 10 segundos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Freira Doida">
+  <meta property="og:description" content="Aguenta 10 segundos...">
+  <title>A Freira Doida 👀</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; background: #050505; color: #fff; display: grid; place-items: center; overflow: hidden; }
+    main { width: min(100%, 760px); min-height: 100svh; display: grid; place-items: center; padding: 24px; text-align: center; }
+    .stage { width: 100%; }
+    h1 { font-size: clamp(1.8rem, 8vw, 4rem); margin: 0 0 12px; letter-spacing: .02em; }
+    .hint { color: #aaa; font-size: clamp(1rem, 4vw, 1.2rem); min-height: 1.7em; }
+    #count { color: #ff3b81; font-size: clamp(5rem, 28vw, 11rem); font-weight: 950; line-height: 1; text-shadow: 0 0 30px #ff267780; font-variant-numeric: tabular-nums; }
+    #reveal { display: none; }
+    #reveal.show { display: block; animation: pop .75s cubic-bezier(.2,1.5,.4,1) both; }
+    .nun { width: min(72vw, 390px); margin: 0 auto; filter: drop-shadow(0 14px 35px #b400ff55); animation: wobble 1.4s ease-in-out infinite alternate; }
+    .caption { margin: 10px 0 0; color: #ffdc68; font-size: clamp(1.4rem, 6vw, 2.6rem); font-weight: 900; transform: rotate(-2deg); }
+    button { margin-top: 28px; border: 2px solid #ff3b81; color: white; background: #1a0711; padding: 12px 22px; min-height: 48px; border-radius: 999px; font-size: 1rem; font-weight: 750; cursor: pointer; }
+    button:hover { background: #45112d; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    @keyframes pop { from { opacity: 0; transform: scale(.05) rotate(-16deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes wobble { from { transform: rotate(-5deg) translateY(3px); } to { transform: rotate(5deg) translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-live="polite">
+      <div id="waiting">
+        <h1>Não pisca…</h1>
+        <p class="hint">A surpresa chega em</p>
+        <div id="count" aria-label="10 segundos">10</div>
+      </div>
+      <div id="reveal">
+        <h1>ELA CHEGOU!</h1>
+        <svg class="nun" viewBox="0 0 320 360" role="img" aria-labelledby="nunTitle nunDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="nunTitle">Uma freira cartunesca muito doida</title>
+          <desc id="nunDesc">Freira sorridente com olhos arregalados, hábito preto e pose engraçada.</desc>
+          <ellipse cx="160" cy="336" rx="105" ry="14" fill="#5f1b78" opacity=".55"/>
+          <!-- véu -->
+          <path d="M75 150 Q53 73 111 43 Q160 12 209 43 Q267 75 245 153 L229 222 L91 222Z" fill="#17131f" stroke="#9a69b2" stroke-width="5"/>
+          <!-- visage -->
+          <path d="M103 112 Q160 75 217 112 L210 207 Q199 252 160 259 Q121 252 110 207Z" fill="#ffd3b0" stroke="#ba806e" stroke-width="4"/>
+          <!-- coifa branca -->
+          <path d="M92 113 Q103 48 160 48 Q217 48 228 113 Q201 94 184 91 Q160 109 136 91 Q116 95 92 113Z" fill="#fff4e5" stroke="#b9a9a0" stroke-width="4"/>
+          <!-- olhos arregalados -->
+          <ellipse cx="137" cy="158" rx="20" ry="25" fill="white" stroke="#39283a" stroke-width="4"/>
+          <ellipse cx="184" cy="158" rx="20" ry="25" fill="white" stroke="#39283a" stroke-width="4"/>
+          <circle cx="142" cy="163" r="8" fill="#49237b"/><circle cx="179" cy="163" r="8" fill="#49237b"/>
+          <circle cx="144" cy="160" r="3" fill="white"/><circle cx="181" cy="160" r="3" fill="white"/>
+          <!-- sobrancelhas e nariz -->
+          <path d="M118 125 Q137 113 151 128 M170 128 Q190 110 207 125" fill="none" stroke="#39283a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M158 166 Q149 184 162 188" fill="none" stroke="#c68170" stroke-width="4" stroke-linecap="round"/>
+          <!-- sorriso doido -->
+          <path d="M128 204 Q160 223 194 199 Q190 240 162 239 Q137 238 128 204Z" fill="#6d173b" stroke="#39283a" stroke-width="4"/>
+          <path d="M137 208 Q161 216 188 205 L184 218 Q159 226 141 218Z" fill="white"/>
+          <path d="M160 221 l-5 12 10 0Z" fill="#ff5986"/>
+          <!-- gola e hábito -->
+          <path d="M107 246 Q160 270 213 246 L256 322 Q160 344 64 322Z" fill="#18131d" stroke="#9a69b2" stroke-width="5"/>
+          <path d="M134 253 L160 292 L186 253 Q174 267 160 267 Q146 267 134 253Z" fill="#fff4e5"/>
+          <path d="M160 278 L168 294 L160 310 L152 294Z" fill="#ffdc68" stroke="#fff0a8" stroke-width="2"/>
+          <!-- mãos erguidas -->
+          <path d="M75 271 Q43 252 40 224 M245 271 Q277 252 280 224" fill="none" stroke="#18131d" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="39" cy="216" r="13" fill="#ffd3b0"/><circle cx="281" cy="216" r="13" fill="#ffd3b0"/>
+          <path d="M31 212 l-8 -13 M38 204 l-1 -15 M47 209 l5 -13 M274 212 l8 -13 M282 204 l1 -15 M290 209 l-5 -13" stroke="#ffd3b0" stroke-width="6" stroke-linecap="round"/>
+          <path d="M51 116 l-15 -7 M269 116 l15 -7 M57 95 l-11 -12 M263 95 l11 -12" stroke="#ffdc68" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <p class="caption">ALELUIA, DOIDERA! 🤪</p>
+        <button id="again" type="button">Ver de novo</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const count = document.getElementById('count');
+      const waiting = document.getElementById('waiting');
+      const reveal = document.getElementById('reveal');
+      const again = document.getElementById('again');
+      let timer;
+      function start() {
+        clearInterval(timer);
+        let seconds = 10;
+        waiting.hidden = false;
+        reveal.classList.remove('show');
+        reveal.style.display = 'none';
+        count.textContent = seconds;
+        count.setAttribute('aria-label', `${seconds} segundos`);
+        timer = setInterval(() => {
+          seconds -= 1;
+          count.textContent = Math.max(seconds, 0);
+          count.setAttribute('aria-label', `${Math.max(seconds, 0)} segundos`);
+          if (seconds <= 0) {
+            clearInterval(timer);
+            waiting.hidden = true;
+            reveal.style.display = 'block';
+            requestAnimationFrame(() => reveal.classList.add('show'));
+          }
+        }, 1000);
+      }
+      again.addEventListener('click', start);
+      start();
+    })();
+  </script>
+</body>
+</html>
